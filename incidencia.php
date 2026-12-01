@@ -48,10 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viogen</title>
+    <title>Viogen - Registrar Incidencia</title>
 </head>
 <body>
     <h1>VIOGEN</h1>
+    <nav> 
+        <a href="index.php">Volver</a>
+    </nav>
+
     <h2>Incidencia</h2>
     <form action="" method=post>
         <label>Nombre completo victima:
@@ -90,5 +94,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <button type=submit>Registrar</button>
     </form>
+
+    <br>
+
 </body>
 </html>

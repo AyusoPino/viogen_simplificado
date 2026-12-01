@@ -1,0 +1,58 @@
+<?php
+
+$incidencias = json_decode(file_get_contents('incidencias.json'), true) ?? [];
+
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viogen - Listado de Incidencias</title>
+</head>
+<body>
+    <h1>VIOGEN</h1>
+
+    <nav>
+        <a href="index.php">Volver</a>
+    </nav>
+
+    <h2>Listado de Incidencias</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nombre completo víctima</th>
+                <th>Nombre completo agresor</th>
+                <th>Fecha</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($incidencias as $incidencia) {
+
+                if (trim($incidencia['victima']) === '') {
+                    $victima = 'Desconocida';
+                } else {
+                    $victima = htmlspecialchars($incidencia['victima']);
+                }
+
+                if (trim($incidencia['agresor']) === '') {
+                    $agresor = 'Desconocido';
+                } else {
+                    $agresor = htmlspecialchars($incidencia['agresor']);
+                }
+
+            ?>
+                <tr>
+                    <td><?= $victima ?></td>
+                    <td><?= $agresor ?></td>
+                    <td><?= htmlspecialchars($incidencia['fecha']) ?></td>
+                    <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+</body>
+</html>
