@@ -9,6 +9,8 @@ $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Vicente Ayuso Pino - vayusop01@educarex.es">
+    <link rel="stylesheet" href="../css/estilo.css">
     <title>Viogen - Listado de Incidencias</title>
 </head>
 <body>
@@ -29,6 +31,7 @@ $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true)
                 <th>Descripción</th>
             </tr>
         </thead>
+
         <tbody>
             <?php foreach ($incidencias as $incidencia) {
 
@@ -45,12 +48,14 @@ $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true)
                 }
 
             ?>
+
                 <tr>
                     <td><?= $victima ?></td>
                     <td><?= $agresor ?></td>
                     <td><?= htmlspecialchars($incidencia['fecha']) ?></td>
                     <td><?= htmlspecialchars($incidencia['descripcion']) ?></td>
                 </tr>
+
             <?php } ?>
         </tbody>
     </table>
