@@ -8,7 +8,7 @@ $errores = [];
 
 $victimas = [];
 
-$fichero = fopen('datos/victimas.csv', 'r');
+$fichero = fopen('../datos/victimas.csv', 'r');
 
 while ($fila = fgetcsv($fichero, 0, ',', '"', '')) {
     $victimas[] = $fila;
@@ -43,11 +43,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'descripcion' => $descripcion
         ];
 
-        $incidencias = json_decode(file_get_contents('datos/incidencias.json'), true);
+        $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true);
 
         $incidencias[] = $incidencia;
 
-        file_put_contents('datos/incidencias.json', json_encode($incidencias, JSON_PRETTY_PRINT));
+        file_put_contents('../datos/incidencias.json', json_encode($incidencias, JSON_PRETTY_PRINT));
     }
 }
 

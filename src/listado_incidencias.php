@@ -1,6 +1,6 @@
 <?php
 
-$incidencias = json_decode(file_get_contents('incidencias.json'), true) ?? [];
+$incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true) ?? [];
 
 ?>
 

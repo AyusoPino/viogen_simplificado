@@ -5,7 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $apellidos = $_POST['apellidos'];
     $telefono = $_POST['telefono'];
 
-    $fichero = fopen('datos/victimas.csv', 'a');
+    $fichero = fopen('../datos/victimas.csv', 'a');
 
     $victima = [$nombre, $apellidos, $telefono];
 
@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     fclose($fichero);
     
-    header('Location: incidencia.php');
+    header('Location: ./incidencia.php');
     exit;
 }
 
