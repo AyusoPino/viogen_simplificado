@@ -1,5 +1,5 @@
 <?php
-
+// Abrimos el archivo incidencias.json y lo decodificamos en un array asociativo
 $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true) ?? [];
 
 ?>
@@ -33,7 +33,9 @@ $incidencias = json_decode(file_get_contents('../datos/incidencias.json'), true)
         </thead>
 
         <tbody>
-            <?php foreach ($incidencias as $incidencia) {
+            <?php 
+            // Recorremos el array de incidencias y mostramos cada incidencia en una fila de la tabla
+            foreach ($incidencias as $incidencia) {
 
                 if (trim($incidencia['victima']) === '') {
                     $victima = 'Desconocida';

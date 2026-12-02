@@ -1,35 +1,40 @@
 <?php
 
+//Cargar sesión
 session_start();
 
+// Inicializar variables
 $victima = $_POST['victima'] ?? "";
 $agresor = $_POST['agresor'] ?? "";
-
 $error = "";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST'
-    && ($_POST['accion'] ?? '') === 'registrarAgresor') {
+// Registrar agresor
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'registrarAgresor') {
 
+    // Recoger los datos del formulario
     $nombre = trim($_POST['nombre']);
     $apellidos = trim($_POST['apellidos']);
     $descripcion = trim($_POST['descripcion']);
 
+    // Validar los campos del formulario
     if ($nombre === "" || $apellidos === "") {
         $error = "Introduce el nombre y los apellidos";
     } elseif (str_contains($nombre, '|') || str_contains($apellidos, '|')) {
         $error = "El nombre y los apellidos no pueden contener el separador |";
     } else {
+        // Si no hay errores, guardar el agresor en el archivo de texto
         $fichero = fopen('../datos/agresores.txt', 'a');
 
         if ($fichero !== false) {
             $descripcion = str_replace(["\r", "\n"], " ", $descripcion);
 
-            $datosAgresor = $nombre . "|" . $apellidos . "|" . $descripcion . PHP_EOL;
+            $datosAgresor = "\n" . $nombre . "|" . $apellidos . "|" . $descripcion . PHP_EOL;
 
             $guardado = fwrite($fichero, $datosAgresor);
 
             fclose($fichero);
 
+            // Redirigir a la página de incidencia con los datos del agresor recién registrado
             if ($guardado !== false) {
                 $agresor = $nombre . " " . $apellidos;
 

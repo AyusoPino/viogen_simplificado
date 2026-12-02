@@ -1,21 +1,25 @@
 <?php
-
+//Cargar sesión
 session_start();
 
+// Inicializar variables
 $victima = $_POST['victima'] ?? "";
 $agresor = $_POST['agresor'] ?? "";
-
 $error = "";
 
+// Registrar víctima
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'registrarVictima') {
 
+    // Recoger los datos del formulario
     $nombre = trim($_POST['nombre']);
     $apellidos = trim($_POST['apellidos']);
     $telefono = trim($_POST['telefono']);
 
+    // Validar los campos del formulario
     if ($nombre === "" || $apellidos === "") {
         $error = "Introduce el nombre y los apellidos";
     } else {
+        // Si no hay errores, guardar la víctima en el archivo CSV
         $fichero = fopen('../datos/victimas.csv', 'a');
 
         if ($fichero !== false) {
@@ -25,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'regis
 
             fclose($fichero);
 
+            // Redirigir a la página de incidencia con los datos de la víctima recién registrada
             if ($guardado !== false) {
                 $victima = $nombre . " " . $apellidos;
 

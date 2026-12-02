@@ -1,19 +1,21 @@
 <?php
 
+//Cargar sesión
 session_start();
 
+// Inicializar variables
 $victima = $_POST['victima'] ?? $_SESSION['seleccion']['victima'] ?? "";
 $agresor = $_POST['agresor'] ?? $_SESSION['seleccion']['agresor'] ?? "";
-
 $resumen = $_SESSION['resumen'] ?? null;
 
+// Limpiar selección y resumen de sesión
 unset($_SESSION['seleccion']);
 unset($_SESSION['resumen']);
 
+// Inicializar variables del formulario
 $fecha = "";
 $descripcion = "";
 $errores = [];
-
 $victimas = [];
 $agresores = [];
 
@@ -42,18 +44,19 @@ while ($linea = fgets($fichero)) {
 fclose($fichero);
 
 // Registrar incidencia
-if ($_SERVER['REQUEST_METHOD'] === 'POST'
-    && ($_POST['accion'] ?? '') === 'registrarIncidencia') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'registrarIncidencia') {
 
     $victima = $_POST['victima'];
     $agresor = $_POST['agresor'];
     $fecha = $_POST['fecha'];
     $descripcion = $_POST['descripcion'];
 
-    if (mb_strlen(trim($descripcion)) < 10) {
+    // Validar la descripción
+    if (mb_strlen(trim($descripcion)) < 10)
         $errores['descripcion'] = "La descripción debe tener mínimo 10 caracteres";
-    }
+    
 
+    // Validar la fecha
     $hoy = date('Y-m-d');
     $fechaValida = DateTime::createFromFormat('Y-m-d', $fecha);
 
@@ -63,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
         $errores['fecha'] = "La fecha no puede ser futura";
     }
 
+    // Si no hay errores, guardar la incidencia en el archivo JSON
     if (empty($errores)) {
         $incidencia = [
             'victima' => $victima,
@@ -71,20 +75,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
             'descripcion' => $descripcion
         ];
 
-        $incidencias = json_decode(
-            file_get_contents('../datos/incidencias.json'), true
-        ) ?? [];
+        $incidencias = json_decode( file_get_contents('../datos/incidencias.json'), true) ?? [];
 
         $incidencias[] = $incidencia;
 
-        $guardado = file_put_contents(
-            '../datos/incidencias.json',
-            json_encode($incidencias, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
-        );
+        $guardado = file_put_contents('../datos/incidencias.json', json_encode($incidencias, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 
+        // Redirigir a la misma página para mostrar el resumen de la incidencia registrada si se guardó correctamente, o mostrar un error si no se pudo guardar
         if ($guardado !== false) {
             $_SESSION['resumen'] = $incidencia;
-
             header('Location: incidencia.php');
             exit;
         } else {
@@ -144,10 +143,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
                 <?php } ?>
             </select>
 
-            <button type="submit" formaction="victima.php"
-                name="accion" value="abrir" formnovalidate>
-                Nueva
-            </button>
+            <button type="submit" formaction="victima.php" name="accion" value="abrir" formnovalidate> Nueva </button>
         </label>
 
         <br>
@@ -168,17 +164,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
                 <?php } ?>
             </select>
 
-            <button type="submit" formaction="agresor.php"
-                name="accion" value="abrir" formnovalidate>
-                Nuevo
-            </button>
+            <button type="submit" formaction="agresor.php" name="accion" value="abrir" formnovalidate> Nuevo </button>
         </label>
 
         <br>
 
         <label>Fecha:
-            <input type="date" name="fecha"
-                value="<?= htmlspecialchars($fecha) ?>">
+            <input type="date" name="fecha" value="<?= htmlspecialchars($fecha) ?>">
         </label>
 
         <?php if (isset($errores['fecha'])) { ?>
@@ -194,21 +186,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
         </label>
 
         <?php if (isset($errores['descripcion'])) { ?>
-            <p style="color: red;">
-                <?= $errores['descripcion'] ?>
-            </p>
+            <p style="color: red;"> <?= $errores['descripcion'] ?></p>
         <?php } ?>
 
         <br>
 
         <?php if (isset($errores['guardado'])) { ?>
-            <p style="color: red;">
-                <?= $errores['guardado'] ?>
-            </p>
+            <p style="color: red;"> <?= $errores['guardado'] ?></p>
         <?php } ?>
 
         <button type="submit" name="accion" value="registrarIncidencia"> Registrar </button>
-
     </form>
 
     <?php } ?>
